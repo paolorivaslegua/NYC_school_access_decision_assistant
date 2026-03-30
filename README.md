@@ -1,6 +1,14 @@
 # NYC School Access Decision Assistant
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://nycschoolaccessdecisionassistant-paolorivaslegua.streamlit.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-132841?style=flat-square&logo=github&logoColor=white)](https://github.com/paolorivaslegua/NYC_school_access_decision_assistant)
+
 A local Python + Streamlit decision-support app that recommends NYC `NTA` areas for `K-5` families using real public data, structured scoring, and grounded policy explanations.
+
+Live links:
+
+- App: [nycschoolaccessdecisionassistant-paolorivaslegua.streamlit.app](https://nycschoolaccessdecisionassistant-paolorivaslegua.streamlit.app/)
+- Code: [github.com/paolorivaslegua/NYC_school_access_decision_assistant](https://github.com/paolorivaslegua/NYC_school_access_decision_assistant)
 
 The project is designed around one hard rule:
 
@@ -50,6 +58,26 @@ Latest verified local run:
 - sample recommendations: `5`
 - semantic retrieval: local `all-MiniLM-L6-v2`
 - generated policy notes: local `gemma3:4b` via Ollama
+
+## Screenshots
+
+### Tell Us What Matters
+
+![User input form and introductory view](docs/assets/tell_us_what_matters.png)
+
+The app opens with a guided family-input flow that captures budget, borough preferences, commute tolerance, grade, and support priorities.
+
+### Map View
+
+![Map view of ranked neighborhood proxies](docs/assets/map_view.png)
+
+The results layer includes a map-first view so users can interpret fit geographically rather than only through abstract district labels.
+
+### Recommendation Card
+
+![Example recommendation card](docs/assets/recomendation_1.png)
+
+Each recommendation card combines fit, reasons, tradeoffs, example schools, and grounded policy context in one place.
 
 ## What The App Does
 
