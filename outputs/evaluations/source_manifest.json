@@ -1,0 +1,302 @@
+{
+  "generated_at": "2026-03-29T23:39:40+00:00",
+  "openai_available": false,
+  "openai_reasoning_enabled": false,
+  "reasoning_provider": "deterministic",
+  "reasoning_model": "deterministic",
+  "embedding_provider": "local",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "vector_store_ready": true,
+  "vector_store_collection": "nyc_school_policy_local_all_minilm_l6_v2",
+  "semantic_retrieval_error": "",
+  "structured_sources": [
+    {
+      "name": "nta_geojson",
+      "source_url": "https://data.cityofnewyork.us/api/geospatial/9nt8-h7nd?method=export&format=GeoJSON",
+      "exists": true,
+      "path": "/Users/paolorivas/Documents/Codex/Portafolio_A/NYC_school_access_decision_assistant/data/raw/nyc_nta_2020.geojson",
+      "size_bytes": 4589872,
+      "modified_at": "2026-03-26T17:25:04+00:00",
+      "sha256": "bb5f1759872c8fa7ed18f7430c971b3b238a68927e0046d06d1ddb4ce90fc26b"
+    },
+    {
+      "name": "nta_demographics",
+      "source_url": "https://data.cityofnewyork.us/resource/rnsn-acs2.csv?$limit=50000",
+      "exists": true,
+      "path": "/Users/paolorivas/Documents/Codex/Portafolio_A/NYC_school_access_decision_assistant/data/raw/nta_demographics.csv",
+      "size_bytes": 15045,
+      "modified_at": "2026-03-26T17:25:04+00:00",
+      "sha256": "dd379fe53c317ad64437963d3abee9afe0c1e66abfd344ad7b252388ca57aa84"
+    },
+    {
+      "name": "school_districts_geojson",
+      "source_url": "https://data.cityofnewyork.us/api/geospatial/8ugf-3d8u?method=export&format=GeoJSON",
+      "exists": true,
+      "path": "/Users/paolorivas/Documents/Codex/Portafolio_A/NYC_school_access_decision_assistant/data/raw/school_districts.geojson",
+      "size_bytes": 3699093,
+      "modified_at": "2026-03-26T17:35:41+00:00",
+      "sha256": "a414954d98e49b1772db816d15d036765c0196ae40da07700d9d6ed686513891"
+    },
+    {
+      "name": "school_locations",
+      "source_url": "https://data.cityofnewyork.us/resource/wg9x-4ke6.csv?$limit=1000000",
+      "exists": true,
+      "path": "/Users/paolorivas/Documents/Codex/Portafolio_A/NYC_school_access_decision_assistant/data/raw/school_locations.csv",
+      "size_bytes": 1192789,
+      "modified_at": "2026-03-26T17:35:42+00:00",
+      "sha256": "52d6d5ddcc728b40c7ad360c26a49fc70d224e97e2c10b5b11ddc4a637eb125a"
+    },
+    {
+      "name": "school_points",
+      "source_url": "https://data.cityofnewyork.us/resource/a3nt-yts4.geojson?$limit=1000000",
+      "exists": true,
+      "path": "/Users/paolorivas/Documents/Codex/Portafolio_A/NYC_school_access_decision_assistant/data/raw/school_points.geojson",
+      "size_bytes": 897373,
+      "modified_at": "2026-03-26T17:35:43+00:00",
+      "sha256": "3e8f903fd9d95468a37dffaf208df9849f3dba0f62c6d24070b3ff646bd9e040"
+    },
+    {
+      "name": "test_results_school",
+      "source_url": "https://infohub.nyced.org/reports-and-policies/citywide-information-and-data/test-results",
+      "exists": true,
+      "path": "/Users/paolorivas/Documents/Codex/Portafolio_A/NYC_school_access_decision_assistant/data/raw/test_results_school.xlsx",
+      "size_bytes": 50422201,
+      "modified_at": "2026-03-26T17:35:47+00:00",
+      "sha256": "ecc23d0118272e3cbe53614316487ff238b444c1b9faadcd4cff88e1674e2fc0"
+    },
+    {
+      "name": "attendance_school",
+      "source_url": "https://infohub.nyced.org/reports/students-and-schools/school-quality/information-and-data-overview/end-of-year-attendance-and-chronic-absenteeism-data",
+      "exists": true,
+      "path": "/Users/paolorivas/Documents/Codex/Portafolio_A/NYC_school_access_decision_assistant/data/raw/attendance_school.xlsx",
+      "size_bytes": 88082293,
+      "modified_at": "2026-03-26T17:35:50+00:00",
+      "sha256": "d42143b32bd60024029ab0bde655349f74f4c4dde432c28c5c6fb82f8b604c44"
+    },
+    {
+      "name": "school_quality",
+      "source_url": "https://infohub.nyced.org/reports/students-and-schools/school-quality/school-quality-reports-and-resources/school-quality-reports-citywide-results",
+      "exists": true,
+      "path": "/Users/paolorivas/Documents/Codex/Portafolio_A/NYC_school_access_decision_assistant/data/raw/school_quality_elementary_middle.xlsx",
+      "size_bytes": 3830500,
+      "modified_at": "2026-03-26T17:35:52+00:00",
+      "sha256": "df2e7d96552c86f51b4ca7d1146cb3e949ce386bb7ef752bf33e6e616ff84cb5"
+    },
+    {
+      "name": "demographic_snapshot",
+      "source_url": "https://infohub.nyced.org/reports-and-policies/citywide-information-and-data/information-and-data-overview",
+      "exists": true,
+      "path": "/Users/paolorivas/Documents/Codex/Portafolio_A/NYC_school_access_decision_assistant/data/raw/demographic_snapshot_school.xlsx",
+      "size_bytes": 3547206,
+      "modified_at": "2026-03-26T17:36:59+00:00",
+      "sha256": "21a614ea704bbc9324257b741e3d97f3697c0a5cf1630c72eac88c898ef3cd69"
+    },
+    {
+      "name": "class_size",
+      "source_url": "https://infohub.nyced.org/docs/default-source/default-document-library/february2019_avg_classsize_school.xlsx",
+      "exists": true,
+      "path": "/Users/paolorivas/Documents/Codex/Portafolio_A/NYC_school_access_decision_assistant/data/raw/class_size_school.xlsx",
+      "size_bytes": 1743028,
+      "modified_at": "2026-03-26T17:37:00+00:00",
+      "sha256": "017e3b3f19b6e6a065959bb3940ea0ebec093aa63bdc56e56e092f5130b10c97"
+    },
+    {
+      "name": "district_summary_index",
+      "source_url": "https://www.schools.nyc.gov/school-life/space-and-facilities/district-planning/2025-2026-data-summaries",
+      "exists": true,
+      "path": "/Users/paolorivas/Documents/Codex/Portafolio_A/NYC_school_access_decision_assistant/data/raw/district_data_summaries.html",
+      "size_bytes": 659764,
+      "modified_at": "2026-03-26T17:37:02+00:00",
+      "sha256": "7bdc64ffae9795466e76944b084207832d3d9dbc1cab8e5e4da3dd78b6497aa8"
+    }
+  ],
+  "structured_outputs": {
+    "school_master": {
+      "rows": 2130,
+      "columns": [
+        "dbn",
+        "school_name",
+        "district_left",
+        "borough_left",
+        "grade_min",
+        "grade_max",
+        "grades_served",
+        "latitude",
+        "longitude",
+        "accessibility",
+        "school_type_source",
+        "school_type",
+        "charter_flag",
+        "nta_id",
+        "nta_name",
+        "borough_right",
+        "district_right",
+        "district",
+        "borough",
+        "quality_index",
+        "quality_features",
+        "median_class_size",
+        "class_size_features",
+        "ell_support_raw",
+        "ell_features",
+        "special_ed_support_raw",
+        "special_ed_features",
+        "data_confidence",
+        "source_timestamp"
+      ],
+      "source_timestamp": "2026-03-29T23:39:11+00:00"
+    },
+    "district_context": {
+      "rows": 33,
+      "columns": [
+        "district",
+        "district_school_count",
+        "district_charter_count",
+        "district_quality_index",
+        "district_class_size",
+        "district_ell_support",
+        "district_special_ed_support",
+        "district_summary_url",
+        "district_quality_score",
+        "district_class_size_score",
+        "district_ell_score",
+        "district_special_ed_score",
+        "data_as_of"
+      ],
+      "source_timestamp": "2026-03-29T23:39:11+00:00"
+    },
+    "area_grade_table": {
+      "rows": 1572,
+      "columns": [
+        "nta_id",
+        "nta_name",
+        "borough",
+        "primary_district",
+        "district_list",
+        "district_list_json",
+        "multi_district_flag",
+        "grade_level",
+        "overall_median_gross_rent",
+        "rent_proxy_1_br",
+        "rent_proxy_2_br",
+        "rent_proxy_3_plus_br",
+        "rent_proxy_confidence",
+        "accessible_school_count",
+        "accessible_charter_count",
+        "quality_raw",
+        "class_size_raw",
+        "class_size_range_low",
+        "class_size_range_high",
+        "ell_support_raw",
+        "special_ed_support_raw",
+        "commute_proxy_minutes",
+        "example_schools",
+        "district_context_urls",
+        "data_confidence",
+        "quality_score",
+        "class_size_score",
+        "school_density_score",
+        "commute_score_base",
+        "ell_support_score",
+        "special_ed_support_score",
+        "charter_access_score",
+        "quality_score_k2",
+        "quality_score_3_5",
+        "source_timestamp"
+      ],
+      "source_timestamp": "2026-03-29T23:39:39+00:00"
+    }
+  },
+  "policy_corpus": {
+    "document_count": 10,
+    "chunk_count": 10,
+    "topics": [
+      "charter",
+      "district_summaries",
+      "diversity_in_admissions",
+      "ell",
+      "school_quality",
+      "special_education"
+    ],
+    "latest_accessed_date": "2026-03-26T17:42:50+00:00",
+    "documents": [
+      {
+        "title": "District Data Summaries",
+        "topic": "district_summaries",
+        "source_url": "https://www.schools.nyc.gov/school-life/space-and-facilities/district-planning/2025-2026-data-summaries",
+        "accessed_date": "2026-03-26T17:42:28+00:00",
+        "section_count": 1
+      },
+      {
+        "title": "School Quality Reports and Resources",
+        "topic": "school_quality",
+        "source_url": "https://infohub.nyced.org/reports/students-and-schools/school-quality/school-quality-reports-and-resources",
+        "accessed_date": "2026-03-26T17:42:28+00:00",
+        "section_count": 1
+      },
+      {
+        "title": "School Quality Reports Citywide Results",
+        "topic": "school_quality",
+        "source_url": "https://infohub.nyced.org/reports/students-and-schools/school-quality/school-quality-reports-and-resources/school-quality-reports-citywide-results",
+        "accessed_date": "2026-03-26T17:42:30+00:00",
+        "section_count": 1
+      },
+      {
+        "title": "Diversity in Admissions",
+        "topic": "diversity_in_admissions",
+        "source_url": "https://www.schools.nyc.gov/enrollment/enrollment-help/meeting-student-needs/diversity-in-admissions",
+        "accessed_date": "2026-03-26T17:42:31+00:00",
+        "section_count": 1
+      },
+      {
+        "title": "Learn About Charter Schools",
+        "topic": "charter",
+        "source_url": "https://www.schools.nyc.gov/enrollment/enroll-in-charter-schools/learn-about-charter-schools",
+        "accessed_date": "2026-03-26T17:42:32+00:00",
+        "section_count": 1
+      },
+      {
+        "title": "How to Enroll in Charter Schools",
+        "topic": "charter",
+        "source_url": "https://www.schools.nyc.gov/enrollment/enroll-in-charter-schools/how-to-enroll-in-charter-schools",
+        "accessed_date": "2026-03-26T17:42:33+00:00",
+        "section_count": 1
+      },
+      {
+        "title": "English Language Learners",
+        "topic": "ell",
+        "source_url": "https://www.schools.nyc.gov/learning/multilingual-learners/english-language-learners",
+        "accessed_date": "2026-03-26T17:42:34+00:00",
+        "section_count": 1
+      },
+      {
+        "title": "Language Access Policy",
+        "topic": "ell",
+        "source_url": "https://www.schools.nyc.gov/about-us/policies/language-access-policy",
+        "accessed_date": "2026-03-26T17:42:41+00:00",
+        "section_count": 1
+      },
+      {
+        "title": "Special Education School Settings",
+        "topic": "special_education",
+        "source_url": "https://www.schools.nyc.gov/learning/special-education/school-settings",
+        "accessed_date": "2026-03-26T17:42:48+00:00",
+        "section_count": 1
+      },
+      {
+        "title": "Specialized Programs and Supports",
+        "topic": "special_education",
+        "source_url": "https://www.schools.nyc.gov/learning/special-education/school-settings/specialized-programs",
+        "accessed_date": "2026-03-26T17:42:50+00:00",
+        "section_count": 1
+      }
+    ],
+    "chunk_file": {
+      "exists": true,
+      "path": "/Users/paolorivas/Documents/Codex/Portafolio_A/NYC_school_access_decision_assistant/data/policy_corpus/policy_chunks.jsonl",
+      "size_bytes": 361050,
+      "modified_at": "2026-03-29T23:39:39+00:00",
+      "sha256": "d173369f7c6f02f3d8017ecade09beb27d3e5623c9241c8db56109fa5be6065f"
+    }
+  }
+}
