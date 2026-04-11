@@ -1,23 +1,24 @@
 from __future__ import annotations
 
-from typing import Iterable
-
-from chromadb.utils.embedding_functions.onnx_mini_lm_l6_v2 import ONNXMiniLM_L6_V2
-from openai import OpenAI
+from typing import Any, Iterable
 
 from . import config
 from .utils import load_project_env
 
 
-def _openai_client() -> OpenAI:
+def _openai_client() -> Any:
     load_project_env()
     api_key = config.get_openai_api_key()
     if not api_key:
         raise RuntimeError("OPENAI_API_KEY is required to generate embeddings.")
+    try:
+        from openai import OpenAI
+    except Exception as exc:  # pragma: no cover - depends on optional deployment dependency
+        raise RuntimeError("OpenAI SDK is unavailable. Install `requirements-local.txt` to use OpenAI embeddings.") from exc
     return OpenAI(api_key=api_key)
 
 
-def _local_embedding_function() -> ONNXMiniLM_L6_V2:
+def _local_embedding_function() -> Any:
     load_project_env()
     model_name = config.get_local_embedding_model().strip().lower()
     if model_name != "all-minilm-l6-v2":
@@ -25,6 +26,13 @@ def _local_embedding_function() -> ONNXMiniLM_L6_V2:
             f"Unsupported local embedding model '{config.get_local_embedding_model()}'. "
             "This project currently supports local semantic retrieval with all-MiniLM-L6-v2 only."
         )
+    try:
+        from chromadb.utils.embedding_functions.onnx_mini_lm_l6_v2 import ONNXMiniLM_L6_V2
+    except Exception as exc:  # pragma: no cover - depends on optional deployment dependency
+        raise RuntimeError(
+            "Local MiniLM embeddings require Chroma. Install `requirements-local.txt` "
+            "or set EMBEDDING_PROVIDER=none for hosted deterministic mode."
+        ) from exc
     ONNXMiniLM_L6_V2.DOWNLOAD_PATH = str(config.get_local_embedding_cache_dir())
     return ONNXMiniLM_L6_V2()
 

@@ -52,7 +52,7 @@ class RetrievalTests(unittest.TestCase):
         self.assertTrue(results)
         self.assertEqual(results[0]["topic"], "charter")
 
-    @mock.patch("src.retrieve.query_chunks", side_effect=RuntimeError("vector store unavailable"))
+    @mock.patch("src.retrieve._query_chunks", side_effect=RuntimeError("vector store unavailable"))
     @mock.patch("src.retrieve.embed_query", side_effect=RuntimeError("embedding unavailable"))
     def test_retrieve_policy_chunks_falls_back_to_lexical_search(self, _mock_embed, _mock_query):
         rows = [

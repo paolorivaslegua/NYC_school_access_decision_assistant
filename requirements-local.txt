@@ -1,4 +1,6 @@
 -r requirements.txt
+chromadb>=1.0,<2.0
+openai>=1.75,<2.0
 beautifulsoup4>=4.12,<5.0
 lxml>=5.3,<6.0
 openpyxl>=3.1,<4.0

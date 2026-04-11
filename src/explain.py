@@ -4,7 +4,6 @@ import json
 from typing import Any
 
 import requests
-from openai import OpenAI
 
 from . import config
 from .retrieve import build_policy_comparison_query, build_policy_query, retrieve_policy_chunks
@@ -69,12 +68,16 @@ def _topic_sequence(preferences: UserPreferences) -> list[str]:
     return list(dict.fromkeys(topics))
 
 
-def _openai_client() -> OpenAI | None:
+def _openai_client() -> Any | None:
     load_project_env()
     if not config.openai_reasoning_enabled():
         return None
     api_key = config.get_openai_api_key()
     if not api_key:
+        return None
+    try:
+        from openai import OpenAI
+    except Exception:
         return None
     return OpenAI(api_key=api_key)
 

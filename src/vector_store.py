@@ -2,10 +2,19 @@ from __future__ import annotations
 
 from typing import Any
 
-import chromadb
-
 from . import config
 from .utils import slugify
+
+
+def _chromadb() -> Any:
+    try:
+        import chromadb
+    except Exception as exc:  # pragma: no cover - depends on optional deployment dependency
+        raise RuntimeError(
+            "Chroma is unavailable. Install `requirements-local.txt` for local semantic retrieval "
+            "or set EMBEDDING_PROVIDER=none for hosted deterministic mode."
+        ) from exc
+    return chromadb
 
 
 def collection_name() -> str:
@@ -14,9 +23,9 @@ def collection_name() -> str:
     return f"nyc_school_policy_{provider_slug}_{model_slug}"
 
 
-def get_client() -> chromadb.PersistentClient:
+def get_client() -> Any:
     config.ensure_directories()
-    return chromadb.PersistentClient(path=str(config.CHROMA_DIR))
+    return _chromadb().PersistentClient(path=str(config.CHROMA_DIR))
 
 
 def get_collection(reset: bool = False):

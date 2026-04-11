@@ -6,7 +6,6 @@ from typing import Any
 from . import config
 from .embeddings import embed_query
 from .utils import read_json_lines
-from .vector_store import query_chunks
 
 
 STOPWORDS = {
@@ -102,10 +101,18 @@ def _lexical_retrieve(query_text: str, top_k: int, topic: str | None) -> list[di
     return results
 
 
+def _query_chunks(query_embedding: list[float], top_k: int, where: dict[str, Any] | None = None) -> dict[str, Any]:
+    from .vector_store import query_chunks
+
+    return query_chunks(query_embedding=query_embedding, top_k=top_k, where=where)
+
+
 def _semantic_retrieve(query_text: str, top_k: int, topic: str | None) -> list[dict[str, Any]]:
+    if not config.semantic_retrieval_enabled():
+        return []
     filters = {"topic": topic} if topic else None
     try:
-        results = query_chunks(
+        results = _query_chunks(
             query_embedding=embed_query(query_text),
             top_k=top_k,
             where=filters,
